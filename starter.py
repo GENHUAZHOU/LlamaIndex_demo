@@ -1,13 +1,10 @@
 import asyncio
 from pathlib import Path
 
-import nest_asyncio
 from llama_index.core.agent.workflow import FunctionAgent
 from DeepSeekOpenAI import llm
 
 from llama_index.core.workflow import Context
-
-nest_asyncio.apply()
 
 # 向量文档查询
 query_engine = None
