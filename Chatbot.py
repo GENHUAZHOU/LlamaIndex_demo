@@ -16,8 +16,6 @@ from llama_index.core.query_engine import SubQuestionQueryEngine
 
 nest_asyncio.apply()
 
-nest_asyncio.apply()
-
 years = [2022, 2021, 2020, 2019]
 
 doc_set = {}
