@@ -1,17 +1,14 @@
 from dotenv import load_dotenv
 load_dotenv()
 
-from llama_index.llms.openai import OpenAI
 from llama_index.core.agent.workflow import AgentWorkflow
-from llama_index.tools.yahoo_finance import YahooFinanceToolSpec
 from llama_index.core.workflow import Context
-
-llm = OpenAI(model="gpt-4o-mini")
+from DeepSeekOpenAI import llm
 
 async def set_name(ctx: Context, name: str) -> str:
-    state = await ctx.get("state")
+    state = await ctx.store.get("state")
     state["name"] = name
-    await ctx.set("state", state)
+    await ctx.store.set("state", state)
     return f"Name set to {name}"
 
 workflow = AgentWorkflow.from_tools_or_functions(
@@ -33,7 +30,7 @@ async def main():
     print(str(response2))
 
     # retrieve the value from the state directly
-    state = await ctx.get("state")
+    state = await ctx.store.get("state")
     print("Name as stored in state: ",state["name"])
 
 if __name__ == "__main__":
