@@ -14,7 +14,7 @@ from openai import OpenAI
 class TokenHubEmbedding(BaseEmbedding):
     """通过 tokenhub (OpenAI 兼容接口) 调用文本嵌入模型。"""
 
-    model_name: str = "kinfra-text-embedding-0.6b"
+    model_name: str = "kinfra-text-embedding-4b"
 
     def _client(self) -> OpenAI:
         return OpenAI(

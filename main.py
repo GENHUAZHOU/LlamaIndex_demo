@@ -1,5 +1,3 @@
-import os
-
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
 from llama_index.core import Settings
 from tokenhub_embed import TokenHubEmbedding
