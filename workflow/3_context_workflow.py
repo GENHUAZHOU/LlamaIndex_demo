@@ -6,8 +6,6 @@ from llama_index.core.workflow import (
     Event,
     Context,
 )
-from llama_index.utils.workflow import draw_all_possible_flows
-
 
 class SetupEvent(Event):
     query: str
@@ -52,4 +50,3 @@ if __name__ == "__main__":
     import asyncio
 
     asyncio.run(main())
-    draw_all_possible_flows(StatefulFlow, filename="multi_step_workflow.html")

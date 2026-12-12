@@ -7,7 +7,6 @@ from llama_index.core.workflow import (
     step,
     Event,
 )
-from llama_index.utils.workflow import draw_all_possible_flows
 
 class FirstEvent(Event):
     first_output: str
@@ -50,4 +49,3 @@ if __name__ == "__main__":
     import asyncio
 
     asyncio.run(main())
-    draw_all_possible_flows(MyWorkflow, filename="multi_step_workflow.html")
